@@ -37,18 +37,40 @@ return [
     |
     */
 
- 'guards' => [
+    'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'pelanggans', // Diubah dari 'users' ke 'pelanggans'
+            'provider' => 'users',
         ],
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | User Providers
+    |--------------------------------------------------------------------------
+    |
+    | All authentication guards have a user provider, which defines how the
+    | users are actually retrieved out of your database or other storage
+    | system used by the application. Typically, Eloquent is utilized.
+    |
+    | If you have multiple user tables or models you may configure multiple
+    | providers to represent the model / table. These providers may then
+    | be assigned to any extra authentication guards you have defined.
+    |
+    | Supported: "database", "eloquent"
+    |
+    */
+
     'providers' => [
-        'pelanggans' => [ // Ganti nama provider menjadi 'pelanggan' atau 'pelanggans'
+        'users' => [
             'driver' => 'eloquent',
-            'model' => App\Models\Pelanggan::class, // Mengarah ke model Pelanggan kita
+            'model' => env('AUTH_MODEL', User::class),
         ],
+
+        // 'users' => [
+        //     'driver' => 'database',
+        //     'table' => 'users',
+        // ],
     ],
 
     /*

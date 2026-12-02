@@ -6,13 +6,11 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
+    /**
+     * Seed the application's database.
+     */
     public function run(): void
     {
-        $this->call([
-            PelangganSeeder::class,
-            LapanganSeeder::class,
-            BookingSeeder::class,
-            PembayaranSeeder::class,
-        ]);
+        $this->call(InstrukturSeeder::class);
     }
 }
